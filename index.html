@@ -65,19 +65,26 @@ html.toi .cu{display:block}
 #mua{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .hat{position:absolute;top:-20px;animation:roi linear infinite}
 @keyframes roi{to{transform:translate(var(--d),calc(100vh + 40px)) rotate(540deg)}}
-.mua-xuan .hat{border-radius:100% 0 100% 0}
+.mua-xuan .hat{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-18%20-18%2036%2036%27%3E%3Cg%20fill%3D%27%23ff8fb8%27%3E%3Cellipse%20cy%3D%27-9%27%20rx%3D%277%27%20ry%3D%279%27%20transform%3D%27rotate%280%29%27/%3E%3Cellipse%20cy%3D%27-9%27%20rx%3D%277%27%20ry%3D%279%27%20transform%3D%27rotate%2872%29%27/%3E%3Cellipse%20cy%3D%27-9%27%20rx%3D%277%27%20ry%3D%279%27%20transform%3D%27rotate%28144%29%27/%3E%3Cellipse%20cy%3D%27-9%27%20rx%3D%277%27%20ry%3D%279%27%20transform%3D%27rotate%28216%29%27/%3E%3Cellipse%20cy%3D%27-9%27%20rx%3D%277%27%20ry%3D%279%27%20transform%3D%27rotate%28288%29%27/%3E%3C/g%3E%3Ccircle%20r%3D%274.5%27%20fill%3D%27%23e8590c%27/%3E%3C/svg%3E") center/contain no-repeat!important;scale:1.4}
+.mua-xuan .hat:nth-child(odd){background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-18%20-18%2036%2036%27%3E%3Cg%20fill%3D%27%23ffd21f%27%3E%3Cellipse%20cy%3D%27-9%27%20rx%3D%277%27%20ry%3D%279%27%20transform%3D%27rotate%280%29%27/%3E%3Cellipse%20cy%3D%27-9%27%20rx%3D%277%27%20ry%3D%279%27%20transform%3D%27rotate%2872%29%27/%3E%3Cellipse%20cy%3D%27-9%27%20rx%3D%277%27%20ry%3D%279%27%20transform%3D%27rotate%28144%29%27/%3E%3Cellipse%20cy%3D%27-9%27%20rx%3D%277%27%20ry%3D%279%27%20transform%3D%27rotate%28216%29%27/%3E%3Cellipse%20cy%3D%27-9%27%20rx%3D%277%27%20ry%3D%279%27%20transform%3D%27rotate%28288%29%27/%3E%3C/g%3E%3Ccircle%20r%3D%274.5%27%20fill%3D%27%23e8590c%27/%3E%3C/svg%3E")!important}
 .mua-thu .hat{border-radius:0 100% 0 100%;scale:1.3}
 .mua-dong .hat{border-radius:50%;box-shadow:0 0 3px #4a86b8;scale:.6}
 .mua-he .hat{top:auto;bottom:-30px;border-radius:50%;background:#ffffff33!important;border:2px solid #fff;scale:1.5;animation-name:len}
 @keyframes len{to{transform:translate(var(--d),calc(-100vh - 60px))}}
 .goc{position:absolute;bottom:8px;left:8px;font-size:48px}
-.mua-xuan .goc{top:0;right:0;left:auto;bottom:auto;width:clamp(110px,17vw,200px);opacity:.95}
+.mua-xuan .goc{top:104px;right:0;left:auto;bottom:auto;width:clamp(110px,17vw,200px);opacity:.95}
 .mua-he .goc{width:clamp(50px,7vw,80px);left:4%;bottom:6%;animation:bay 3s ease-in-out infinite alternate}
 .mua-thu:not(.toi) .goc{display:none}
 html.mua-xuan:not(.toi){--troi1:#a8d8ff;--troi2:#ffe0ee;--troi3:#fff6fa}
 html.mua-he:not(.toi){--troi1:#4db8ff;--troi2:#b8e6ff;--troi3:#fff4c2}
 html.mua-thu:not(.toi){--troi1:#ffc078;--troi2:#ffe3bf;--troi3:#fff8ee}
 html.mua-dong:not(.toi){--troi1:#9db8cf;--troi2:#d3e1ec;--troi3:#f7fafc}
+.mai{position:absolute;left:0;top:32%;width:max(0px,min(190px,(100vw - 720px) / 2))}
+.mai svg{display:block;width:100%}
+.luon{animation:luon 2.8s ease-in-out infinite alternate}
+@keyframes luon{from{transform:translateY(-22px) rotate(-8deg)}to{transform:translateY(22px) rotate(10deg)}}
+.luon .canh{animation-duration:.3s}.luon .canh.trai{--g:14deg}.luon .canh.phai{--g:-14deg}
+@media(max-width:700px){.mua-xuan .goc{width:80px}}
 </style>
 </head>
 <body>
@@ -186,6 +193,11 @@ anhCu.src = 'cu.gif';
 const HOA = '<svg viewBox="0 0 200 140"><path d="M200 8Q120 20 90 60T10 92M118 34Q105 70 70 112" fill="none" stroke="#6b4a32" stroke-width="7" stroke-linecap="round"/>' +
   [[168,14],[130,30],[96,58],[60,82],[20,92],[72,110],[112,66]].map(p => '<g transform="translate(' + p + ')" fill="#ff9ec1">' +
   [0,72,144,216,288].map(g => '<ellipse cy="-9" rx="7" ry="10" transform="rotate(' + g + ')"/>').join('') + '<circle r="5" fill="#ffd43b"/></g>').join('') + '</svg>';
+// Cây mai vàng và bướm cho mùa xuân
+const MAI = '<svg viewBox="0 0 160 220"><path d="M0 220Q30 180 26 130T70 60T140 28M27 140Q70 130 130 110M30 180Q70 176 112 160M55 80Q40 45 18 24" fill="none" stroke="#6b4a32" stroke-width="7" stroke-linecap="round"/>' +
+  [[138,28],[104,38],[72,60],[18,24],[40,52],[130,110],[95,120],[60,132],[112,160],[76,172],[30,108]].map(p => '<g transform="translate(' + p + ')" fill="#ffd21f" stroke="#e8a200">' +
+  [0,72,144,216,288].map(g => '<ellipse cy="-8" rx="6.5" ry="9" transform="rotate(' + g + ')"/>').join('') + '<circle r="4" fill="#e8590c"/></g>').join('') + '</svg>';
+const BUOM = '<div class="luon"><svg viewBox="0 0 50 40"><g class="canh trai" fill="#ff8a3d"><ellipse cx="14" cy="14" rx="11" ry="10"/><ellipse cx="17" cy="28" rx="7" ry="7"/></g><g class="canh phai" fill="#ff8a3d"><ellipse cx="36" cy="14" rx="11" ry="10"/><ellipse cx="33" cy="28" rx="7" ry="7"/></g><path d="M25 10V32M25 10l-6-7M25 10l6-7" stroke="#3a2616" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>';
 const DIEU = '<svg viewBox="0 0 100 170"><path d="M50 5L92 55L50 115L8 55Z" fill="#ff6b6b"/><path d="M50 5V115M8 55H92" stroke="#fff" stroke-width="3"/><path d="M50 115q-20 15 0 28t0 27" fill="none" stroke="#14304a" stroke-width="2"/></svg>';
 const CHUON = '<svg viewBox="0 0 60 40"><g fill="#dff6ff" stroke="#4a86b8"><ellipse class="canh trai" cx="22" cy="12" rx="14" ry="5"/><ellipse class="canh phai" cx="44" cy="12" rx="14" ry="5"/></g><path d="M6 22H42" stroke="#d9480f" stroke-width="4" stroke-linecap="round"/><circle cx="45" cy="22" r="5" fill="#d9480f"/></svg>';
 const MUA = {
@@ -221,11 +233,12 @@ function datMua(ma) {
     e.style.setProperty('--d', ngau(-90, 90) + 'px');
   }
   if (m.goc) them('goc', {}, m.goc);
+  if (ma === 'xuan') them('mai', {}, MAI);
   if (ma === 'xuan' || ma === 'he') {
     for (let i = 0; i < 3; i++) {
       const giay = ngau(22, 36);
       them('bay-ngang', { width: '44px', top: ngau(25, 80) + '%', animationDuration: giay + 's', animationDelay: -ngau(0, giay) + 's' },
-        ma === 'he' ? CHUON : '<span style="font-size:30px">🦋</span>');
+        ma === 'he' ? CHUON : BUOM);
     }
   }
   try { localStorage.setItem('mua', ma); } catch (e) {}
