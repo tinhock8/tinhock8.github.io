@@ -12,7 +12,8 @@ const DANH_SACH = [
         // { ten: "Tên bài kiểm tra", link: "https://docs.google.com/forms/...", moi: true },
       ] },
       { ten: "Lớp 5", bai: [
-        { ten: "Bài kiểm tra Tin học 1", link: "https://docs.google.com/forms/d/e/1FAIpQLSeXjXmfu67zlfkcD2Lsc4Dpoew4sBQv34H2t2FDqDxgEwn0NQ/viewform?usp=header", moi: true },
+          ten: "Bài kiểm tra Tin học 1", link: "https://docs.google.com/forms/d/e/1FAIpQLSeXjXmfu67zlfkcD2Lsc4Dpoew4sBQv34H2t2FDqDxgEwn0NQ/viewform?usp=header" },
+        { ten: "Bài kiểm tra Tin học 2", link: "chưa có", moi: true },
       ] },
     ],
   },
