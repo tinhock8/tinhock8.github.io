@@ -39,10 +39,40 @@ li{padding:14px 0}
 footer{text-align:center}
 footer a{color:var(--chu)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.may,.lop,header h1{animation:none}.may{transform:translateX(var(--x))}.hien{opacity:1;transform:none;transition:none}}
+html.toi{color-scheme:dark;--nen:#0b1a2e;--the:#19324a;--chu:#eef6ff;--troi1:#050d1c;--troi2:#112a4a;--troi3:#244a70}
+html.toi .may{filter:brightness(.45)}
+header{padding-top:clamp(120px,14vw,140px)}
+#thien-the{z-index:1;position:absolute;top:14px;left:14px;width:clamp(80px,11vw,130px)}
+#thien-the svg{display:block;width:100%}
+#thien-the #trang,html.toi #thien-the #troi,#sao{display:none}
+html.toi #thien-the #trang,html.toi #sao{display:block}
+#troi .tia{transform-origin:60px 60px;animation:xoay 30s linear infinite}
+@keyframes xoay{to{transform:rotate(360deg)}}
+#sao i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px #cfe6ff;animation:nhay ease-in-out infinite alternate}
+@keyframes nhay{from{opacity:.15}to{opacity:1}}
+#doi{position:fixed;top:14px;right:14px;z-index:3;font:600 16px 'Be Vietnam Pro',sans-serif;background:var(--the);color:var(--chu);border:2px solid var(--xanh);border-radius:99px;padding:8px 16px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#troi .tia,#sao i{animation:none}}
 </style>
 </head>
 <body>
-<div id="bautroi" aria-hidden="true"></div>
+<button id="doi" type="button"></button>
+<div id="bautroi" aria-hidden="true">
+<div id="sao"></div>
+<div id="thien-the">
+<svg id="troi" viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="44" fill="#fff3a6" opacity=".55"/>
+<path class="tia" stroke="#ffb703" stroke-width="6" stroke-linecap="round" d="M60 6v12M60 102v12M6 60h12M102 60h12M22 22l9 9M89 89l9 9M98 22l-9 9M31 89l-9 9"/>
+<circle cx="60" cy="60" r="32" fill="#ffd43b"/>
+<g fill="none" stroke="#8a4b00" stroke-width="3" stroke-linecap="round"><path d="M46 55q4-5 8 0M66 55q4-5 8 0M48 69q12 11 24 0"/></g>
+</svg>
+<svg id="trang" viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="46" fill="#fff6c9" opacity=".12"/>
+<circle cx="60" cy="60" r="34" fill="#fbefb6"/>
+<g fill="#e9d98e"><circle cx="45" cy="44" r="6"/><circle cx="78" cy="75" r="7"/><circle cx="76" cy="42" r="3"/></g>
+<g fill="none" stroke="#6b5a1e" stroke-width="3" stroke-linecap="round"><path d="M45 60q5 5 10 0M67 60q5 5 10 0M52 76q9 7 18 0"/></g>
+</svg>
+</div>
+</div>
 <header id="dau">
   <h1>Góc kiểm tra Tin học</h1>
   <p>Chọn đúng trường và lớp, bấm “Làm bài”, ghi họ tên rồi nhớ bấm “Gửi” nhé!</p>
@@ -86,6 +116,25 @@ for (let i = 0; i < 16; i++) {
   m.style.setProperty('--x', Math.random() * 80 + 'vw');
   document.getElementById('bautroi').appendChild(m);
 }
+</script>
+<script>
+for (let i = 0; i < 45; i++) {
+  const s = document.createElement('i');
+  const co = 2 + Math.random() * 3 + 'px';
+  Object.assign(s.style, { width: co, height: co, left: Math.random() * 100 + '%', top: Math.random() * 75 + '%',
+    animationDuration: 1 + Math.random() * 2.5 + 's', animationDelay: -Math.random() * 3 + 's' });
+  document.getElementById('sao').appendChild(s);
+}
+const nutDoi = document.getElementById('doi');
+function datCheDo(toi) {
+  document.documentElement.classList.toggle('toi', toi);
+  nutDoi.textContent = toi ? '☀️ Sáng' : '🌙 Tối';
+  try { localStorage.setItem('cheDo', toi ? 'toi' : 'sang'); } catch (e) {}
+}
+let daLuu = null;
+try { daLuu = localStorage.getItem('cheDo'); } catch (e) {}
+datCheDo(daLuu === 'toi');
+nutDoi.onclick = () => datCheDo(!document.documentElement.classList.contains('toi'));
 </script>
 <script src="danhsach.js"></script>
 <script>
