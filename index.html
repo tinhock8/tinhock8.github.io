@@ -144,6 +144,8 @@ function tao(the, lopCss, chu, cha) {
   if (cha) cha.appendChild(e);
   return e;
 }
+// Dán link ứng dụng web Apps Script (đuôi /exec) vào giữa hai dấu nháy
+const LINK_NOP = '';
 const noiDung = document.getElementById('noidung');
 DANH_SACH.forEach(truong => {
   const khu = tao('section', 'truong', '', noiDung);
@@ -169,6 +171,10 @@ DANH_SACH.forEach(truong => {
       const a = tao('a', 'lam', 'Làm bài', hang);
       a.href = bai.link; a.target = '_blank'; a.rel = 'noopener';
     });
+    if (LINK_NOP) {
+      const nop = tao('a', 'lam', '📤 Nộp bài thực hành', o);
+      nop.href = LINK_NOP; nop.target = '_blank'; nop.rel = 'noopener';
+    }
   });
 });
 const hienDan = new IntersectionObserver(ds => ds.forEach(m => {
