@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Góc kiểm tra Tin học</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--nen:#e6f4ff;--the:#fff;--chu:#14304a;--may:#fff;--xanh:#0b6fb8;--cam:#b84a00;--vang:#ffd43b}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--nen:#0f2235;--the:#19324a;--chu:#eaf4ff;--may:#24486a;--xanh:#1877bd;--cam:#b85410}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:400 18px/1.6 'Be Vietnam Pro',sans-serif;background:var(--nen);color:var(--chu)}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.3}
+.may{position:fixed;z-index:-1;width:260px;height:80px;border-radius:99px;background:var(--may);opacity:.8;animation:troi 40s ease-in-out infinite alternate}
+.may::before{content:"";position:absolute;left:55px;top:-50px;width:120px;height:120px;border-radius:50%;background:inherit}
+@keyframes troi{to{transform:translateX(35vw)}}
+header,main,footer{max-width:720px;margin:auto;padding:24px 16px}
+header{text-align:center;padding-top:48px}
+h1{font-size:clamp(2rem,8vw,3rem)}
+nav{position:sticky;top:0;z-index:2;background:var(--the);display:flex;gap:10px;overflow-x:auto;padding:12px 16px}
+nav a{white-space:nowrap;color:var(--chu);text-decoration:none;font-weight:600;padding:6px 16px;border-radius:99px;border:2px solid var(--xanh)}
+nav a.dang-xem{background:var(--xanh);color:#fff}
+.truong{margin-bottom:48px}
+.chon-lop{display:flex;gap:12px;margin:12px 0 24px}
+.chon-lop a,.lam{display:inline-block;background:var(--mau);color:#fff;font-weight:600;text-decoration:none;border-radius:14px;padding:10px 22px;box-shadow:0 5px 0 #0004;transition:transform .12s,box-shadow .12s}
+.chon-lop a:hover,.lam:hover{transform:translateY(-2px);box-shadow:0 7px 0 #0004}
+.chon-lop a:active,.lam:active{transform:translateY(4px);box-shadow:0 1px 0 #0004}
+.lop{--mau:var(--xanh);background:var(--the);border-top:8px solid var(--mau);border-radius:20px;padding:20px;margin-bottom:24px}
+.mau-1{--mau:var(--cam)}
+ol{padding-left:1.4em}
+li{padding:14px 0}
+.bai{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.moi{background:var(--vang);color:#14304a;font-size:.75rem;font-weight:600;border-radius:99px;padding:2px 10px;margin-left:8px}
+.hien{opacity:0;transform:translateY(14px);transition:.4s}
+.hien.thay{opacity:1;transform:none}
+footer{text-align:center}
+footer a{color:var(--chu)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.may{animation:none}.hien{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="may" style="top:90px;left:-40px"></div>
+<div class="may" style="top:65%;left:45%;animation-duration:55s"></div>
+<header id="dau">
+  <h1>Góc kiểm tra Tin học</h1>
+  <p>Chọn đúng trường và lớp, bấm “Làm bài”, ghi họ tên rồi nhớ bấm “Gửi” nhé!</p>
+</header>
+<nav id="menu"></nav>
+<main id="noidung"><noscript>Em cần bật JavaScript để xem bài kiểm tra.</noscript></main>
+<footer><a href="#dau">Về đầu trang ↑</a></footer>
+<script src="danhsach.js"></script>
+<script>
+function tao(the, lopCss, chu, cha) {
+  const e = document.createElement(the);
+  if (lopCss) e.className = lopCss;
+  if (chu) e.textContent = chu;
+  if (cha) cha.appendChild(e);
+  return e;
+}
+const menu = document.getElementById('menu');
+const noiDung = document.getElementById('noidung');
+DANH_SACH.forEach(truong => {
+  tao('a', '', truong.ten, menu).href = '#' + truong.ma;
+  const khu = tao('section', 'truong', '', noiDung);
+  khu.id = truong.ma;
+  tao('h2', '', truong.ten, khu);
+  const chon = tao('div', 'chon-lop', '', khu);
+  truong.lop.forEach((lop, i) => {
+    const id = truong.ma + '-' + i;
+    const nut = tao('a', 'mau-' + i % 2, lop.ten, chon);
+    nut.href = '#' + id;
+    nut.style.setProperty('--mau', i % 2 ? 'var(--cam)' : 'var(--xanh)');
+    const o = tao('div', 'lop mau-' + i % 2, '', khu);
+    o.id = id;
+    tao('h3', '', lop.ten, o);
+    if (!lop.bai.length) tao('p', '', 'Chưa có bài kiểm tra. Em quay lại sau nhé!', o);
+    const ds = tao('ol', '', '', o);
+    lop.bai.forEach(bai => {
+      const dong = tao('li', 'hien', '', ds);
+      const hang = tao('div', 'bai', '', dong);
+      const ten = tao('span', '', bai.ten, hang);
+      if (bai.moi) tao('span', 'moi', 'Mới', ten);
+      if (!bai.link) { tao('span', '', 'Chưa mở', hang); return; }
+      const a = tao('a', 'lam', 'Làm bài', hang);
+      a.href = bai.link; a.target = '_blank'; a.rel = 'noopener';
+    });
+  });
+});
+const hienDan = new IntersectionObserver(ds => ds.forEach(m => {
+  if (m.isIntersecting) m.target.classList.add('thay');
+}));
+document.querySelectorAll('.hien').forEach(e => hienDan.observe(e));
+function toSang() {
+  const khu = [...document.querySelectorAll('.truong')];
+  const dang = khu.filter(k => k.getBoundingClientRect().top < innerHeight / 2).pop() || khu[0];
+  [...menu.children].forEach(a => a.classList.toggle('dang-xem', a.hash === '#' + dang.id));
+}
+addEventListener('scroll', toSang, { passive: true });
+toSang();
+</script>
+</body>
+</html>

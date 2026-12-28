@@ -1,0 +1,19 @@
+/* DANH SÁCH BÀI KIỂM TRA: bạn chỉ cần sửa file này.
+   Thêm bài: chép một dòng { ten: "...", link: "...", moi: true },
+   moi: true  -> hiện nhãn "Mới"
+   link: ""   -> hiện "Chưa mở"
+   Thêm trường: chép cả khối { ma, ten, lop } rồi sửa ("ma" không dấu, không trùng). */
+const DANH_SACH = [
+  {
+    ma: "tan-hung",
+    ten: "Trường Tân Hưng",
+    lop: [
+      { ten: "Lớp 4", bai: [
+        // { ten: "Tên bài kiểm tra", link: "https://docs.google.com/forms/...", moi: true },
+      ] },
+      { ten: "Lớp 5", bai: [
+        { ten: "Bài kiểm tra Tin học 1", link: "https://docs.google.com/forms/d/e/1FAIpQLSeXjXmfu67zlfkcD2Lsc4Dpoew4sBQv34H2t2FDqDxgEwn0NQ/viewform?usp=header", moi: true },
+      ] },
+    ],
+  },
+];
