@@ -9,11 +9,14 @@ const DANH_SACH = [
     ten: "Trường Tân Hưng",
     lop: [
       { ten: "Lớp 4", bai: [
-        { ten: "Đề 1-HK1-Kết nối tri thức", link: "https://docs.google.com/forms/d/e/1FAIpQLSfPCdQEhjc1ilA-fNeiEMPh9_608eTR0kYECYait3xrR6thTw/viewform?usp=sharing&ouid=114867032592624659787", moi: true },
+        { ten: "Đề 1 - HK1-Kết nối tri thức", link: "https://docs.google.com/forms/d/e/1FAIpQLSfPCdQEhjc1ilA-fNeiEMPh9_608eTR0kYECYait3xrR6thTw/viewform?usp=sharing&ouid=114867032592624659787" },
+        { ten: "Đề 2 - HK1-Kết nối tri thức", link: "https://forms.gle/dZhFzrp5xNDmjhSs6", moi: true },
+         //{ ten: "Đề 2 - HK1-Kết nối tri thức", link: "https://forms.gle/dZhFzrp5xNDmjhSs6", moi: true },
+         //{ ten: "Đề 2 - HK1-Kết nối tri thức", link: "https://forms.gle/dZhFzrp5xNDmjhSs6", moi: true },
       ] },
       { ten: "Lớp 5", bai: [
-        { ten: "Bài kiểm tra Tin học 1", link: "https://docs.google.com/forms/d/e/1FAIpQLSeXjXmfu67zlfkcD2Lsc4Dpoew4sBQv34H2t2FDqDxgEwn0NQ/viewform?usp=header" },
-        { ten: "Bài kiểm tra Tin học 2", link: "https://docs.google.com/forms/d/e/1FAIpQLSdzbpjl50IVhu9ofwuDP0pse0dDyC2_SPJLY6Sm5UboFLz6NQ/viewform?usp=header", moi: true },
+        { ten: "Kiểm tra Đề 1 - HK1-Kết nối tri thức", link: "https://docs.google.com/forms/d/e/1FAIpQLSeXjXmfu67zlfkcD2Lsc4Dpoew4sBQv34H2t2FDqDxgEwn0NQ/viewform?usp=header" },
+        { ten: "Kiểm tra Đề 2 - HK1-Kết nối tri thức", link: "https://docs.google.com/forms/d/e/1FAIpQLSdzbpjl50IVhu9ofwuDP0pse0dDyC2_SPJLY6Sm5UboFLz6NQ/viewform?usp=header", moi: true },
       ] },
     ],
   },
