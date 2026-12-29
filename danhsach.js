@@ -9,7 +9,7 @@ const DANH_SACH = [
     ten: "Trường Tân Hưng",
     lop: [
       { ten: "Lớp 4", bai: [
-        // { ten: "Tên bài kiểm tra", link: "https://docs.google.com/forms/...", moi: true },
+        { ten: "Tên bài kiểm tra 1", link: "https://forms.gle/vaBZdcqKK6amJH9TA", moi: true },
       ] },
       { ten: "Lớp 5", bai: [
         { ten: "Bài kiểm tra Tin học 1", link: "https://docs.google.com/forms/d/e/1FAIpQLSeXjXmfu67zlfkcD2Lsc4Dpoew4sBQv34H2t2FDqDxgEwn0NQ/viewform?usp=header" },
